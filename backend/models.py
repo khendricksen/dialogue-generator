@@ -13,25 +13,25 @@ class CharacterCreate(BaseModel):
     motivation: Optional[str] = Field(None, max_length=500)
     fears: Optional[str] = Field(None, max_length=500)
     personality: PersonalityScores
-    speechPatterns: List[str] = Field(default_factory=list, max_items=10)
-    relationshipToPlayer: Optional[str] = Field(None, max_length=100)
-
-class PlayerResponse(BaseModel):
-    text: str = Field(..., max_length=500)
-    nextNodeId: str
-    tone: Optional[str] = Field(None, max_length=50)
+    speechPatterns: List[str] = Field(default_factory=list, max_length=20)
+    relationshipToPlayer: Optional[str] = Field(None, max_length=50)
 
 class DialogueNode(BaseModel):
     id: str
     speaker: str  # "npc" or "player"
-    text: str = Field(..., max_length=1000)
-    emotion: Optional[str] = Field(None, max_length=50)
-    responses: Optional[List[PlayerResponse]] = None
+    text: str
+    emotion: Optional[str] = None
+    responses: Optional[List['PlayerResponse']] = None
+
+class PlayerResponse(BaseModel):
+    text: str
+    nextNodeId: str
+    tone: Optional[str] = None  # "aggressive", "diplomatic", etc.
 
 class DialogueGenRequest(BaseModel):
     characterId: str
     scenario: str = Field(..., min_length=10, max_length=1000)
-    targetNodes: int = Field(default=10, ge=5, le=50)
+    targetNodes: int = Field(default=10, ge=3, le=30)
 
 class ConsistencyIssue(BaseModel):
     nodeId: str
