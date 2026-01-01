@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id          String   @id @default(uuid())
+  name        String
+  faction     String?
+  motivation  String?
+  fears       String?
+  personality Json     // Stores personality scores
+  speechPatterns String[]
+  relationshipToPlayer String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  dialogues   Dialogue[]
+}
+
+model Dialogue {
+  id          String   @id @default(uuid())
+  characterId String
+  character   Character @relation(fields: [characterId], references: [id])
+  name        String   // e.g., "Tavern Greeting"
+  nodes       Json     // Stores the dialogue tree as JSON
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
