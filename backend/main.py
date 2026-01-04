@@ -13,7 +13,10 @@ from services.character_service import (
     get_all_characters,
     get_character
 )
+from models import DialogueGenRequest
+from services.dialogue_service import generate_dialogue, get_dialogue
 
+# Setup section
 load_dotenv()
 
 db = Prisma()
@@ -37,6 +40,7 @@ app = FastAPI(lifespan=lifespan)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
+# Middleware section
 # Enable CORS for frontend
 app.add_middleware(
     CORSMiddleware,
@@ -46,6 +50,8 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+# All routes section
+
 @app.get("/")
 async def root():
     return {"message": "Dialogue Generator API v1.0"}
@@ -53,10 +59,6 @@ async def root():
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
 
 @app.post("/characters")
 async def create_character_route(data: CharacterCreate):
@@ -82,3 +84,31 @@ async def get_character_route(character_id: str):
     except Exception as e:
         print(f"Error fetching character: {type(e).__name__}: {e}")
         raise HTTPException(status_code=404, detail=str(e))
+
+@app.post("/dialogues/generate")
+@limiter.limit("10/minute")
+async def generate_dialogue_route(request: Request, data: DialogueGenRequest):
+    try:
+        dialogue = await generate_dialogue(
+            db,
+            data.characterId,
+            data.scenario,
+            data.targetNodes
+        )
+        return dialogue
+    except Exception as e:
+        print(f"Error generating dialogue: {type(e).__name__}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/dialogues/{dialogue_id}")
+async def get_dialogue_route(dialogue_id: str):
+    try:
+        return await get_dialogue(db, dialogue_id)
+    except Exception as e:
+        print(f"Error fetching dialogue: {type(e).__name__}: {e}")
+        raise HTTPException(status_code=404, detail=str(e))
+
+# Entry point - keep this last
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

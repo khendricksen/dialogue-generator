@@ -1,0 +1,54 @@
+Character Profile:
+Name: {name}
+Faction: {faction}
+Motivation: {motivation}
+Fears: {fears}
+Relationship to Player: {relationship}
+
+Personality Traits (scale -1 to 1):
+- Formality: {formality}
+- Aggression: {aggression}
+- Honesty: {honesty}
+- Friendliness: {friendliness}
+
+Speech Patterns: {speech_patterns}
+
+Scenario: {scenario}
+
+Create a branching dialogue tree with approximately {target_nodes} total nodes (NPC dialogue + player responses).
+
+The dialogue should:
+1. Reflect the character's personality and speech patterns
+2. Provide meaningful player choices (2-3 options per branch)
+3. Have at least 2-3 different possible endings
+4. Maintain character consistency throughout
+
+Return ONLY valid JSON matching this structure:
+{{
+  "nodes": [
+    {{
+      "id": "node_1",
+      "speaker": "npc",
+      "text": "Character's dialogue here",
+      "emotion": "calm",
+      "responses": [
+        {{"text": "Player option 1", "nextNodeId": "node_2", "tone": "diplomatic"}},
+        {{"text": "Player option 2", "nextNodeId": "node_3", "tone": "aggressive"}}
+      ]
+    }},
+    {{
+      "id": "node_2",
+      "speaker": "npc",
+      "text": "Response to option 1",
+      "emotion": "pleased",
+      "responses": null
+    }}
+  ]
+}}
+
+Important:
+- First node should be id "node_1"
+- Use "npc" for character speech, "player" for player response nodes
+- End nodes have responses: null
+- Keep dialogue natural and engaging
+- Node IDs must be unique and sequential (node_1, node_2, etc.)
