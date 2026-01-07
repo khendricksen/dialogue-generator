@@ -114,3 +114,35 @@ async def get_dialogue(db: Prisma, dialogue_id: str):
     if not dialogue:
         raise ValueError(f"Dialogue {dialogue_id} not found")
     return dialogue
+
+async def check_consistency(db: Prisma, dialogue_id: str):
+    """Check dialogue for character consistency issues."""
+    
+    dialogue = await get_dialogue(db, dialogue_id)
+    character = dialogue.character
+    character_context = build_character_context(character)
+    nodes = json.loads(dialogue.nodes)
+
+    # Load and fill template prompt
+    prompt = load_prompt(
+            'consistency_check',
+            character_context=character_context,
+            dialogue_json=json.dumps(dialogue.nodes, indent=2)
+        )
+    
+    try:
+        message = client.messages.create(
+            model="claude-haiku-4-5-20251001",  # Currently using a cheaper model for validation
+            max_tokens=2048,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        
+        content = message.content[0].text
+        json_str = extract_json(content)
+        result = json.loads(json_str)
+        
+        return result
+        
+    except Exception as e:
+        print(f"Consistency check error: {type(e).__name__}: {e}")
+        raise ValueError(f"Failed to check consistency: {e}")

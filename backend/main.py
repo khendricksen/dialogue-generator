@@ -7,6 +7,7 @@ from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 import os
 from dotenv import load_dotenv
+load_dotenv()
 from models import CharacterCreate
 from services.character_service import (
     create_character,
@@ -17,8 +18,6 @@ from models import DialogueGenRequest
 from services.dialogue_service import generate_dialogue, get_dialogue
 
 # Setup section
-load_dotenv()
-
 db = Prisma()
 
 # Rate limiter setup - uses client IP address to track requests
@@ -56,10 +55,12 @@ app.add_middleware(
 async def root():
     return {"message": "Dialogue Generator API v1.0"}
 
+#Health
 @app.get("/health")
 async def health():
     return {"status": "healthy"}
 
+#Characters
 @app.post("/characters")
 async def create_character_route(data: CharacterCreate):
     try:
@@ -85,6 +86,7 @@ async def get_character_route(character_id: str):
         print(f"Error fetching character: {type(e).__name__}: {e}")
         raise HTTPException(status_code=404, detail=str(e))
 
+#Dialogue
 @app.post("/dialogues/generate")
 @limiter.limit("10/minute")
 async def generate_dialogue_route(request: Request, data: DialogueGenRequest):
@@ -107,6 +109,15 @@ async def get_dialogue_route(dialogue_id: str):
     except Exception as e:
         print(f"Error fetching dialogue: {type(e).__name__}: {e}")
         raise HTTPException(status_code=404, detail=str(e))
+
+@app.post("/dialogues/{dialogue_id}/check")
+@limiter.limit("20/minute")
+async def check_consistency_route(request: Request, dialogue_id: str):
+    try:
+        return await check_consistency(db, dialogue_id)
+    except Exception as e:
+        print(f"Error checking consistency: {type(e).__name__}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
 
 # Entry point - keep this last
 if __name__ == "__main__":

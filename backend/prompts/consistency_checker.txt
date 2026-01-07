@@ -1,0 +1,24 @@
+{character_context}
+
+Review this dialogue tree for consistency with the character profile:
+
+{dialogue_json}
+
+Identify any inconsistencies or issues. Return ONLY valid JSON:
+{{
+  "issues": [
+    {{
+      "nodeId": "node_X",
+      "severity": "high|medium|low",
+      "description": "Explanation of the issue"
+    }}
+  ],
+  "overallScore": 0.85
+}}
+
+overallScore should be 0-1 (1 = perfect consistency).
+Consider:
+- Personality trait alignment
+- Speech pattern consistency
+- Character motivation alignment
+- Relationship to player consistency
