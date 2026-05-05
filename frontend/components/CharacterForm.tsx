@@ -73,8 +73,7 @@ export default function CharacterForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl mx-auto p-6 bg-white rounded-lg shadow">
-      <h2 className="text-2xl font-bold">Create Character</h2>
+    <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl mx-auto p-6 bg-slate-50 text-slate-900 rounded-lg shadow-sm">
       
       {message && (
         <div className={`px-4 py-3 rounded mb-4 ${
