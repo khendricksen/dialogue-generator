@@ -1,0 +1,285 @@
+{
+  "version": "1.0",
+  "actors": [
+    {
+      "id": 1,
+      "name": "NPC"
+    },
+    {
+      "id": 2,
+      "name": "Player"
+    }
+  ],
+  "conversations": [
+    {
+      "id": 1,
+      "dialogueEntries": [
+        {
+          "id": 0,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Aye, lookin' for some quick coin, are ye? Well, there's always work for those willin' to get their hands dirty on the docks. Though I'll warn ye - it ain't glamorous work, but it pays fair enough.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 1
+            },
+            {
+              "destinationDialogueID": 2
+            },
+            {
+              "destinationDialogueID": 3
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "What kind of work are we talking about?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 4
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "I'm not afraid of hard work. What's the pay?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 7
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Anything that doesn't involve getting wet?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 10
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Cargo haulin', ship cleanin', mendin' nets - that sort of thing. Nothing too fancy, but honest work that keeps the merchants happy and the ships sailin' smooth.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 5
+            },
+            {
+              "destinationDialogueID": 6
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Sounds good. Where do I start?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 13
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "How much does it pay?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 14
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Ha! I like that spirit, landlubber. Pay's about three silver for a day's work - more if ye can handle the heavier cargo. Fair wage for fair work, I'd say.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 8
+            },
+            {
+              "destinationDialogueID": 9
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "That works for me. What needs doing?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 17
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Three silver? That seems low for hard labor.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 18
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Hah! Afraid of a little seawater, are ye? Well, there's always inventory countin' in the warehouses, but that's duller than a rusted cutlass. The real work's out here where the salt air flows free.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 11
+            },
+            {
+              "destinationDialogueID": 12
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Alright, I'll take the dock work then.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 17
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Actually, inventory work sounds perfect.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 21
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Now that's what I like to hear! Head over to pier seven - Captain Marlowe's got a shipment that needs unloadin'. Tell 'im Bonesy sent ye, and he'll set ye right.",
+          "outgoingLinks": []
+        },
+        {
+          "id": 14,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Three silver for a full day's work, more if ye prove yerself handy. Not bad for keepin' food in yer belly and a roof over yer head, eh?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 15
+            },
+            {
+              "destinationDialogueID": 16
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "Fair enough. Where do I go?",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 13
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "I was hoping for something that paid better.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 22
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Right then! There's a merchant vessel just came in from the eastern routes - she's heavy with cargo and needs unloadin'. Head to pier seven and ask for Captain Marlowe. Good luck to ye!",
+          "outgoingLinks": []
+        },
+        {
+          "id": 18,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Low? Har! That's honest dock wages, friend. Ye won't find better unless ye've got special skills or connections. Take it or leave it - there's plenty others who'll jump at the chance.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 19
+            },
+            {
+              "destinationDialogueID": 20
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "You're right, I'll take it.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 17
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "actorId": 2,
+          "conversantId": 1,
+          "dialogueText": "I'll look elsewhere then.",
+          "outgoingLinks": [
+            {
+              "destinationDialogueID": 23
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Suit yerself, though I can't understand why anyone would choose dusty ledgers over the call of the sea. Talk to Merchant Hendricks at warehouse three - he's always needin' someone to count his goods.",
+          "outgoingLinks": []
+        },
+        {
+          "id": 22,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Better pay comes with experience and trust, matey. Prove yerself with the simple work first, and who knows? Maybe ye'll find yerself on a ship's crew someday, seein' the world beyond these docks.",
+          "outgoingLinks": []
+        },
+        {
+          "id": 23,
+          "actorId": 1,
+          "conversantId": 2,
+          "dialogueText": "Aye, ye do that then. But don't come cryin' to old Bonesy when ye find out the rest of the port ain't half as generous. Fair winds to ye, though I doubt ye'll find 'em on dry land.",
+          "outgoingLinks": []
+        }
+      ]
+    }
+  ]
+}

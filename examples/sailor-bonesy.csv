@@ -1,0 +1,12 @@
+Node ID,Speaker,Text,Emotion,Next Nodes
+node_1,npc,"Aye, lookin' for some quick coin, are ye? Well, there's always work for those willin' to get their hands dirty on the docks. Though I'll warn ye - it ain't glamorous work, but it pays fair enough.",neutral,"node_2, node_3, node_4"
+node_2,npc,"Cargo haulin', ship cleanin', mendin' nets - that sort of thing. Nothing too fancy, but honest work that keeps the merchants happy and the ships sailin' smooth.",matter-of-fact,"node_5, node_6"
+node_3,npc,"Ha! I like that spirit, landlubber. Pay's about three silver for a day's work - more if ye can handle the heavier cargo. Fair wage for fair work, I'd say.",amused,"node_7, node_8"
+node_4,npc,"Hah! Afraid of a little seawater, are ye? Well, there's always inventory countin' in the warehouses, but that's duller than a rusted cutlass. The real work's out here where the salt air flows free.",teasing,"node_7, node_9"
+node_5,npc,"Now that's what I like to hear! Head over to pier seven - Captain Marlowe's got a shipment that needs unloadin'. Tell 'im Bonesy sent ye, and he'll set ye right.",pleased,
+node_6,npc,"Three silver for a full day's work, more if ye prove yerself handy. Not bad for keepin' food in yer belly and a roof over yer head, eh?",encouraging,"node_5, node_10"
+node_7,npc,Right then! There's a merchant vessel just came in from the eastern routes - she's heavy with cargo and needs unloadin'. Head to pier seven and ask for Captain Marlowe. Good luck to ye!,helpful,
+node_8,npc,"Low? Har! That's honest dock wages, friend. Ye won't find better unless ye've got special skills or connections. Take it or leave it - there's plenty others who'll jump at the chance.",slightly annoyed,"node_7, node_11"
+node_9,npc,"Suit yerself, though I can't understand why anyone would choose dusty ledgers over the call of the sea. Talk to Merchant Hendricks at warehouse three - he's always needin' someone to count his goods.",puzzled,
+node_10,npc,"Better pay comes with experience and trust, matey. Prove yerself with the simple work first, and who knows? Maybe ye'll find yerself on a ship's crew someday, seein' the world beyond these docks.",wise,
+node_11,npc,"Aye, ye do that then. But don't come cryin' to old Bonesy when ye find out the rest of the port ain't half as generous. Fair winds to ye, though I doubt ye'll find 'em on dry land.",dismissive,
