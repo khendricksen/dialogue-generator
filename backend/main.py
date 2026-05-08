@@ -6,6 +6,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 import os
+import json
 from dotenv import load_dotenv
 load_dotenv()
 from models import CharacterCreate
@@ -16,6 +17,8 @@ from services.character_service import (
 )
 from models import DialogueGenRequest
 from services.dialogue_service import generate_dialogue, get_dialogue
+from fastapi.responses import Response
+from services.dialogue_service import export_to_unity, export_to_csv
 
 # Setup section
 db = Prisma()
@@ -110,13 +113,40 @@ async def get_dialogue_route(dialogue_id: str):
         print(f"Error fetching dialogue: {type(e).__name__}: {e}")
         raise HTTPException(status_code=404, detail=str(e))
 
-@app.post("/dialogues/{dialogue_id}/check")
-@limiter.limit("20/minute")
-async def check_consistency_route(request: Request, dialogue_id: str):
+@app.get("/dialogues/{dialogue_id}/export/unity")
+async def export_unity(dialogue_id: str):
     try:
-        return await check_consistency(db, dialogue_id)
+        dialogue = await get_dialogue(db, dialogue_id)
+        nodes = dialogue.nodes
+        unity_data = export_to_unity(nodes)
+        
+        return Response(
+            content=json.dumps(unity_data, indent=2),
+            media_type="application/json",
+            headers={
+                "Content-Disposition": f"attachment; filename=dialogue_{dialogue_id}.json"
+            }
+        )
     except Exception as e:
-        print(f"Error checking consistency: {type(e).__name__}: {e}")
+        print(f"Error exporting to Unity: {type(e).__name__}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/dialogues/{dialogue_id}/export/csv")
+async def export_csv(dialogue_id: str):
+    try:
+        dialogue = await get_dialogue(db, dialogue_id)
+        nodes = dialogue.nodes
+        csv_data = export_to_csv(nodes)
+        
+        return Response(
+            content=csv_data,
+            media_type="text/csv",
+            headers={
+                "Content-Disposition": f"attachment; filename=dialogue_{dialogue_id}.csv"
+            }
+        )
+    except Exception as e:
+        print(f"Error exporting to CSV: {type(e).__name__}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 # Entry point - keep this last

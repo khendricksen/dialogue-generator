@@ -146,3 +146,82 @@ async def check_consistency(db: Prisma, dialogue_id: str):
     except Exception as e:
         print(f"Consistency check error: {type(e).__name__}: {e}")
         raise ValueError(f"Failed to check consistency: {e}")
+
+def export_to_unity(dialogue_nodes: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Export dialogue to Unity Dialogue System format."""
+    # Player choices are nested in the NPC nodes' response[] so have no ID
+    # create sequential IDs so they can be addressed by Unity once exported
+    id_map: Dict[str, int] = {}
+    counter = 0
+    for node in dialogue_nodes:
+        id_map[node['id']] = counter
+        counter += 1
+        for i, _ in enumerate(node.get('responses') or []):
+            id_map[f"{node['id']}__choice_{i}"] = counter
+            counter += 1
+    # Build in two passes, using the id_map to resolve forward references during each entry construction
+    entries = []
+    for node in dialogue_nodes:
+        entries.append({
+            "id": id_map[node['id']],
+            "actorId": 1,
+            "conversantId": 2,
+            "dialogueText": node["text"],
+            "outgoingLinks": [
+                {"destinationDialogueID": id_map[f"{node['id']}__choice_{i}"]}
+                for i, _ in enumerate(node.get('responses') or [])
+            ]
+        })
+        for i, response in enumerate(node.get('responses') or []):
+            next_id = response['nextNodeId']
+            choice_links = [{"destinationDialogueID": id_map[next_id]}] if next_id in id_map else []
+            entries.append({
+                "id": id_map[f"{node['id']}__choice_{i}"],
+                "actorId": 2,
+                "conversantId": 1,
+                "dialogueText": response["text"],
+                "outgoingLinks": choice_links
+            })
+
+    return {
+        "version": "1.0",
+        "actors": [
+            {"id": 1, "name": "NPC"},
+            {"id": 2, "name": "Player"}
+        ],
+        "conversations": [{
+            "id": 1,
+            "dialogueEntries": entries
+        }]
+    }
+
+def export_to_csv(dialogue_nodes: List[Dict[str, Any]]) -> str:
+    """Export dialogue to CSV format."""
+    import csv
+    from io import StringIO
+    
+    output = StringIO()
+    writer = csv.writer(output)
+    writer.writerow(['Node ID', 'Speaker', 'Text', 'Emotion', 'Next Nodes'])
+    
+    for node in dialogue_nodes:
+        next_nodes = ', '.join(
+            f"{node['id']}__choice_{i}" for i, _ in enumerate(node.get('responses') or [])
+        )
+        writer.writerow([
+            node['id'],
+            node['speaker'],
+            node['text'],
+            node.get('emotion', ''),
+            next_nodes
+        ])
+        for i, response in enumerate(node.get('responses') or []):
+            writer.writerow([
+                f"{node['id']}__choice_{i}",
+                'player',
+                response['text'],
+                response.get('tone', ''),
+                response['nextNodeId'],
+            ])
+    
+    return output.getvalue()
