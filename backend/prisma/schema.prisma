@@ -35,3 +35,20 @@ model Dialogue {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+model Component {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  name        String
+  type        ComponentType
+  description String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+ enum ComponentType {
+  PERSON
+  PLACE
+  ITEM
+  QUESTLINE
+}
